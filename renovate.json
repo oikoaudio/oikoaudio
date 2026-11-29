@@ -67,15 +67,17 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Patched dependencies require a coordinated vendor, patch, and checksum update; see docs/upstream-patches.md",
+      "description": "Patched dependencies, and egui, whose version the vendored egui-baseview sets, require a coordinated vendor, patch, and checksum update; see docs/upstream-patches.md",
       "matchManagers": [
         "cargo"
       ],
       "matchPackageNames": [
         "nice-plug",
         "nice-plug-core",
+        "nice-plug-egui",
         "egui-baseview",
-        "baseview"
+        "baseview",
+        "egui"
       ],
       "enabled": false
     }
