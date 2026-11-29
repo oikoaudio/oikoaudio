@@ -227,9 +227,9 @@ fn extended_kbm_reference_preserves_mapping_and_bounds() {
         p.kbm_text = Some(format!("128\n0\n127\n60\n{reference}\n440.0\n128\n{keys}"));
         let t = p.prepare().unwrap();
         assert_eq!(t.reference_note, reference);
-        for n in 0..128 {
+        for (n, &hz) in t.hz.iter().enumerate() {
             close(
-                t.hz[n],
+                hz,
                 440.0 * 2.0_f64.powf((n as f64 - reference as f64) / 12.0),
             );
         }
