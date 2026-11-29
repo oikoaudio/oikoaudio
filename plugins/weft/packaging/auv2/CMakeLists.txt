@@ -24,14 +24,9 @@ set(CLAP_WRAPPER_COPY_AFTER_BUILD FALSE CACHE BOOL "" FORCE)
 FetchContent_Declare(
     clap_wrapper
     GIT_REPOSITORY https://github.com/free-audio/clap-wrapper.git
-    GIT_TAG 1cca996e96f29ab2be7ae9f8cfe532bbc92e1dd6 # v0.16.0
+    GIT_TAG c3a2531a5e66572b4246fc64271e2103d0de37bb # v0.18.0
 )
 FetchContent_MakeAvailable(clap_wrapper)
-
-# The pinned wrapper does not map Apple's Music Effect (`aumf`) type to its
-# effect implementation and otherwise silently generates music-device behavior.
-set(CLAP_WRAPPER_SOURCE "${clap_wrapper_SOURCE_DIR}")
-include("${CMAKE_CURRENT_SOURCE_DIR}/patch-clap-wrapper.cmake")
 
 add_library(oiko_weft_auv2 MODULE)
 target_add_auv2_wrapper(
