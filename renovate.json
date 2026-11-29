@@ -16,17 +16,16 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Track the pinned clap-wrapper main branch revision",
+      "description": "Track clap-wrapper releases, pinned to the tagged commit",
       "managerFilePatterns": [
         "/^plugins\\/[^/]+\\/packaging\\/auv2\\/CMakeLists\\.txt$/"
       ],
       "matchStrings": [
-        "GIT_REPOSITORY\\s+https://github\\.com/free-audio/clap-wrapper\\.git\\s+GIT_TAG\\s+(?<currentDigest>[a-f0-9]{40})"
+        "GIT_REPOSITORY\\s+https://github\\.com/free-audio/clap-wrapper\\.git\\s+GIT_TAG\\s+(?<currentDigest>[a-f0-9]{40})\\s+#\\s+(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
       ],
-      "currentValueTemplate": "main",
       "depNameTemplate": "free-audio/clap-wrapper",
-      "packageNameTemplate": "https://github.com/free-audio/clap-wrapper",
-      "datasourceTemplate": "git-refs"
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
@@ -61,9 +60,9 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Require explicit approval for commit-pinned dependencies",
-      "matchDatasources": [
-        "git-refs"
+      "description": "Require explicit approval for clap-wrapper updates, which CI does not build",
+      "matchPackageNames": [
+        "free-audio/clap-wrapper"
       ],
       "dependencyDashboardApproval": true
     },
