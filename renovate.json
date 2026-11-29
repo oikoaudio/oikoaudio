@@ -67,15 +67,18 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Patched dependencies require a coordinated vendor, patch, and checksum update; see docs/upstream-patches.md",
+      "description": "Patched dependencies, egui, whose version the vendored egui-baseview sets, and clap-sys, whose types the Inton CLAP host tests share with the vendored NicePlug, require a coordinated vendor, patch, and checksum update; see docs/upstream-patches.md",
       "matchManagers": [
         "cargo"
       ],
       "matchPackageNames": [
         "nice-plug",
         "nice-plug-core",
+        "nice-plug-egui",
         "egui-baseview",
-        "baseview"
+        "baseview",
+        "egui",
+        "clap-sys"
       ],
       "enabled": false
     }
