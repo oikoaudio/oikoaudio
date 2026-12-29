@@ -63,4 +63,4 @@ Cargo builds from the vendor trees. The patch files exist for review and export.
 
 ## Native compiler warnings
 
-The Linux release build reports `-Wmaybe-uninitialized` for `oSP`, `low`, and `high` in tuning-library's optional unmapped-reference interpolation path. The `oiko-tuning` parser leaves `allowTuningCenterOnUnmapped` false and rejects unmapped notes. This repository does not change or suppress that upstream code. Investigate the warnings before claiming that the native dependency builds without warnings.
+GCC reports `-Wmaybe-uninitialized` for `oSP`, `low`, and `high` in tuning-library's optional unmapped-reference interpolation path. The `oiko-tuning` parser leaves `allowTuningCenterOnUnmapped` false and rejects unmapped notes, so that path never runs, and `oiko-tuning`'s build turns the warning off. The upstream code is not changed. A caller that turns the option on must first look into the warning.
