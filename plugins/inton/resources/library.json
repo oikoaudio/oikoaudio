@@ -491,6 +491,28 @@
     "scl_resource": "tunings/ji-major.scl"
   },
   {
+    "source_id": "factory:ji-chromatic",
+    "display_name": "Just intonation, 12 notes",
+    "scl_text": "! Oiko Inton independently generated mathematical data. CC0-1.0.\nJust intonation, 12 notes\n12\n16/15\n9/8\n6/5\n5/4\n4/3\n45/32\n3/2\n8/5\n5/3\n9/5\n15/8\n2/1\n",
+    "kbm_text": null,
+    "category": "Just Intonation",
+    "description": "5-limit major with the five notes between its seven filled in, one for each key of the octave.",
+    "listening_hint": "",
+    "source": "Independent mathematical construction; formula documented in scripts/generate-factory.py",
+    "attribution": "Oiko Inton contributors — CC0-1.0",
+    "tags": [
+      "just",
+      "ratio",
+      "harmonic"
+    ],
+    "aliases": [
+      "just major",
+      "chromatic"
+    ],
+    "favorite": false,
+    "scl_resource": "tunings/ji-chromatic.scl"
+  },
+  {
     "source_id": "factory:ji-minor",
     "display_name": "5-limit minor",
     "scl_text": "! Oiko Inton independently generated mathematical data. CC0-1.0.\n5-limit minor\n7\n9/8\n6/5\n4/3\n3/2\n8/5\n9/5\n2/1\n",

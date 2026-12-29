@@ -30,6 +30,34 @@ fn curated_factory_valid_searchable_and_favorited() {
     assert_eq!(Preferences::default().favorites, expected);
 }
 #[test]
+fn twelve_note_just_intonation_puts_the_seven_notes_of_five_limit_major_on_the_white_keys() {
+    let lib = Library::factory();
+    let twelve = lib.load("factory:ji-chromatic").unwrap().prepare().unwrap();
+    let seven = lib.load("factory:ji-major").unwrap().prepare().unwrap();
+    assert_eq!((twelve.count, seven.count), (12, 7));
+    for (degree, semitone) in [0, 2, 4, 5, 7, 9, 11].into_iter().enumerate() {
+        let interval = |t: &inton_core::tuning::Prepared, key: usize| t.hz[60 + key] / t.hz[60];
+        assert!((interval(&twelve, semitone) - interval(&seven, degree)).abs() < 1e-9);
+    }
+    assert!((twelve.hz[69] - 440.).abs() < 1e-9);
+    for note in 0..116 {
+        assert!(twelve.hz[note + 1] > twelve.hz[note]);
+        assert!((twelve.hz[note + 12] / twelve.hz[note] - 2.).abs() < 1e-9);
+    }
+    let found = lib.search("just major");
+    assert!(found.iter().any(|e| e.id == "factory:ji-chromatic"));
+}
+#[test]
+fn every_scl_file_is_the_text_in_the_library() {
+    let records: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!("../resources/library.json")).unwrap();
+    let resources = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources");
+    for record in records {
+        let file = resources.join(record["scl_resource"].as_str().unwrap());
+        assert_eq!(fs::read_to_string(file).unwrap(), record["scl_text"]);
+    }
+}
+#[test]
 fn large_scan_is_lazy_pairing_categories_cache_and_errors() {
     let dir = temp("scan");
     fs::create_dir_all(dir.join("Sevish/EDO")).unwrap();

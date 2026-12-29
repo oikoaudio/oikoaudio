@@ -17,6 +17,7 @@ for n in [5,7,9,10,12,15,17,19,22,24,26,28,31,41,53,72]:ed(n,2,n in [5,7,12,19,2
 for n,p in [(13,3),(9,3),(19,3),(13,8),(17,4),(12,4),(7,3),(11,3)]:ed(n,p,n==13 and p==3)
 for id,name,ratios,desc,fav in [
  ('ji-major','5-limit major',['9/8','5/4','4/3','3/2','5/3','15/8','2/1'],'Pure major thirds and fifths in a diatonic palette.',True),
+ ('ji-chromatic','Just intonation, 12 notes',['16/15','9/8','6/5','5/4','4/3','45/32','3/2','8/5','5/3','9/5','15/8','2/1'],'5-limit major with the five notes between its seven filled in, one for each key of the octave.',False),
  ('ji-minor','5-limit minor',['9/8','6/5','4/3','3/2','8/5','9/5','2/1'],'A minor palette built from small whole-number ratios.',True),
  ('ji-pentatonic','Pure major pentatonic',['9/8','5/4','3/2','5/3','2/1'],'Pure major third and perfect fifth.',False),
  ('septimal','7-limit color',['8/7','7/6','4/3','3/2','12/7','7/4','2/1'],'Includes the 7:4 harmonic seventh.',True),
@@ -24,7 +25,7 @@ for id,name,ratios,desc,fav in [
  ('harmonics16','Harmonics 16–32',[f'{i}/16' for i in range(17,33)],'Closely spaced harmonic-series intervals.',False),
  ('subharmonics','Subharmonics 16–8',[f'16/{i}' for i in range(15,7,-1)],'Descending harmonic numbers give an ascending subharmonic palette.',False),
  ('tritave-ji','Just tritave',['9/7','7/5','5/3','9/5','15/7','7/3','3/1'],'Small whole-number ratios across a tritave.',False),
- ]:add(id,name,'Just Intonation',desc,ratios,['just','ratio','harmonic'],fav)
+ ]:add(id,name,'Just Intonation',desc,ratios,['just','ratio','harmonic'],fav,['just major','chromatic'] if id == 'ji-chromatic' else [])
 add('pythagorean','Pythagorean chromatic','Historical / Temperaments','Built from pure 3:2 fifths.', ['256/243','9/8','32/27','81/64','4/3','729/512','3/2','128/81','27/16','16/9','243/128','2/1'],['historical','pythagorean','fifths'])
 fifth=1200*math.log2(5**0.25)
 notes=sorted([(i*fifth)%1200 for i in range(-5,7) if i!=0])+[1200]

@@ -31,7 +31,7 @@ The funnel opens the category filter. The Listening guide category holds eight s
 
 The arrows beside the tabs step through the filtered Library. Up and Down on the keyboard move from search into the list and continue from the selected scale. With one scale loaded, each step changes the current tuning. While you add to or arrange a Scale set, each step only selects a scale so you can inspect it.
 
-The factory library contains 49 tunings, including electronic detunings, equal divisions and Carlos Alpha, Beta and Gamma. Your own scale files appear in the same list.
+The factory library contains 50 tunings, including electronic detunings, equal divisions and Carlos Alpha, Beta and Gamma. Your own scale files appear in the same list.
 
 ## Use several scales
 

@@ -19,7 +19,7 @@ The default font bundle also includes Ubuntu Font Licence and SIL Open Font Lice
 
 ## Factory tuning data
 
-`scripts/generate-factory.py` constructed all 49 factory SCL files independently for Oiko Inton. The metadata and generated mathematical data are dedicated under CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/ . Each resource records its provenance, and the metadata keeps its source and attribution fields.
+`scripts/generate-factory.py` constructed all 50 factory SCL files independently for Oiko Inton. The metadata and generated mathematical data are dedicated under CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/ . Each resource records its provenance, and the metadata keeps its source and attribution fields.
 
 Equal divisions use `1200 × log2(period) × step/count`. Just intonation resources state their ratios directly. The Pythagorean resource uses explicit ratios of powers of 2 and 3. Quarter-comma meantone uses a chain of fifths of size `1200 × log2(5^(1/4))`, reduced modulo an octave.
 
