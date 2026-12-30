@@ -40,7 +40,7 @@ for tuning in detunings:
     cents=[100*i+offsets[i] for i in range(1,12)]+[1200]
     assert all(b>a for a,b in zip([0]+cents,cents))
     strength=max(abs(c) for c in offsets)
-    add('detune-'+tuning['id'],tuning['name'],'Electronic/Detuned 12-note',
+    add('detune-'+tuning['id'],tuning['name'],'Detuned 12 EDO',
         f"{tuning['description']} Fixed per-note detuning up to {strength} cents.",
         [f'{c:.12f}' for c in cents],['electronic','techno','synth','detuned','12-note','octave','original'],listening_hint=tuning['listening_hint'])
     entries[-1]['source']='Original Oiko Inton pitch-class offsets, specified in scripts/electronic-detunings.json; not a transcription of any artist or recording.'

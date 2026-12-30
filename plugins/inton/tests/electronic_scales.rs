@@ -5,7 +5,7 @@ fn electronic() -> Vec<inton_core::tuning::Preset> {
     let lib = Library::factory();
     lib.entries
         .iter()
-        .filter(|e| e.category == "Factory/Electronic/Detuned 12-note")
+        .filter(|e| e.category == "Factory/Detuned 12 EDO")
         .map(|e| lib.load(&e.id).unwrap())
         .collect()
 }

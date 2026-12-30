@@ -1,6 +1,6 @@
 # Electronic detunings
 
-The factory library has ten original twelve-note tunings. Their largest offsets from 12 EDO range from 6 cents in Soft Circuit to 38 cents in Warped Grid. Find them under Factory, in the category Electronic › Detuned 12-note, or search for `detuned`. All ten keep exact octaves. C and A stay at their 12 EDO pitches, so they match the default mapping root and reference.
+The factory library has ten original twelve-note tunings. Their largest offsets from 12 EDO range from 6 cents in Soft Circuit to 38 cents in Warped Grid. Find them under Factory, in the category Detuned 12 EDO, or search for `detuned`. All ten keep exact octaves. C and A stay at their 12 EDO pitches, so they match the default mapping root and reference.
 
 ## Listening suggestions
 

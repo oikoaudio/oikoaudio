@@ -23,7 +23,7 @@ The default font bundle also includes Ubuntu Font Licence and SIL Open Font Lice
 
 Equal divisions use `1200 × log2(period) × step/count`. Just intonation resources state their ratios directly. The Pythagorean resource uses explicit ratios of powers of 2 and 3. Quarter-comma meantone uses a chain of fifths of size `1200 × log2(5^(1/4))`, reduced modulo an octave.
 
-`scripts/electronic-detunings.json` specifies the ten Electronic › Detuned 12-note resources independently. Each SCL degree is 100 times its chromatic index plus the matching original cent offset. The octave is exactly 1200 cents. The data is CC0-1.0.
+`scripts/electronic-detunings.json` specifies the ten Detuned 12 EDO resources independently. Each SCL degree is 100 times its chromatic index plus the matching original cent offset. The octave is exactly 1200 cents. The data is CC0-1.0.
 
 Carlos Alpha, Beta and Gamma are generated independently from the rounded step sizes published at https://www.wendycarlos.com/resources/pitch.html (78.0, 63.8 and 35.1 cents). No article text or third-party SCL is copied. The resources use 9, 11 and 20 steps respectively as non-octave periods.
 
